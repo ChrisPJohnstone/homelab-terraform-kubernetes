@@ -17,4 +17,4 @@ renovate_version = "44.264.1"
 vaultwarden_version = "1.37.5-alpine"
 
 # renovate: datasource=docker depName=miniflux/miniflux
-miniflux_version = "2.3.5"
+miniflux_version = "2.3.6"
