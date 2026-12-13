@@ -5,7 +5,7 @@ metallb_version = "0.16.2"
 longhorn_version = "1.13.0"
 
 # renovate: datasource=docker depName=docker.io/envoyproxy/gateway-helm
-envoy_gateway_version = "1.10.0"
+envoy_gateway_version = "1.10.1"
 
 # renovate: datasource=docker depName=cloudflare/cloudflared
 cloudflared_version = "2026.12.0"
