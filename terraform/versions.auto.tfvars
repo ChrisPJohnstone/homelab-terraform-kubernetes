@@ -2,7 +2,7 @@
 metallb_version = "0.16.2"
 
 # renovate: datasource=helm depName=longhorn registryUrl=https://charts.longhorn.io
-longhorn_version = "1.13.0"
+longhorn_version = "1.13.1"
 
 # renovate: datasource=docker depName=docker.io/envoyproxy/gateway-helm
 envoy_gateway_version = "1.10.1"
