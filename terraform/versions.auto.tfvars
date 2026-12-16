@@ -11,7 +11,7 @@ envoy_gateway_version = "1.10.1"
 cloudflared_version = "2026.12.0"
 
 # renovate: datasource=docker depName=renovate/renovate
-renovate_version = "45.38.0"
+renovate_version = "45.39.1"
 
 # renovate: datasource=docker depName=vaultwarden/server
 vaultwarden_version = "1.37.5-alpine"
