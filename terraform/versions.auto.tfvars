@@ -8,7 +8,7 @@ longhorn_version = "1.13.1"
 envoy_gateway_version = "1.10.1"
 
 # renovate: datasource=docker depName=cloudflare/cloudflared
-cloudflared_version = "2026.12.0"
+cloudflared_version = "2026.12.1"
 
 # renovate: datasource=docker depName=renovate/renovate
 renovate_version = "45.38.0"
