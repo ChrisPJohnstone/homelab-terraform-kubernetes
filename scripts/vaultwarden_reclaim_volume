@@ -17,7 +17,7 @@ function reclaim-old-pod() {
         -p '[{"op":"remove","path":"/spec/claimRef/uid"},{"op":"remove","path":"/spec/claimRef/resourceVersion"}]'
 
     # 5. Recreate the PVC via Terraform — binds to the old PV, old volume reattaches
-    terraform -chdir=terraform apply
+    tofu -chdir=terraform apply
 
     # 6. Verify
     kubectl -n longhorn get volumes.longhorn.io   # pvc-2ea46fcc… attached + healthy

@@ -9,7 +9,7 @@ function destroy() {
         echo "kubectl -n longhorn patch settings.longhorn.io deleting-confirmation-flag --type=merge -p '{\"value\":\"true\"}'"
         exit 1
     fi
-    terraform -chdir="${TERRAFORM_DIR}" destroy "${@}"
+    tofu -chdir="${TERRAFORM_DIR}" destroy "${@}"
 }
 
 destroy "${@}"

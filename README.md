@@ -30,7 +30,7 @@ Terraform configuration that provisions resources into the [Kubernetes](https://
 - A [PostgreSQL](https://www.postgresql.org/) database. For more details on how mine is hosted & provisioned see [homelab-terraform-proxmox](https://github.com/ChrisPJohnstone/homelab-terraform-proxmox) & [homelab-terraform-postgres](https://github.com/ChrisPJohnstone/homelab-terraform-postgres).
 - A [Cloudflare](https://www.cloudflare.com/) account & your own domain
 - An SMTP server set up - [GMail Example](https://www.geeksforgeeks.org/techtips/how-to-use-the-gmail-smtp-server-to-send-emails-for-free/)
-- [Terraform](https://developer.hashicorp.com/terraform) Installed
+- [OpenTofu](https://opentofu.org/) or [Terraform](https://developer.hashicorp.com/terraform) Installed
 
 ### Get kubeconfig
 
