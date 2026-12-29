@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 function deploy() {
-    local TERRAFORM_DIR="./terraform"
+    local terraform_dir="./terraform"
 
-    [[ ! -d "${TERRAFORM_DIR}/.terraform" ]] && tofu -chdir="${TERRAFORM_DIR}" init
-    if ! tofu -chdir="${TERRAFORM_DIR}" state list "module.metallb.helm_release.metallb_release" &> /dev/null; then
-        tofu -chdir="${TERRAFORM_DIR}" apply "${@}" \
-            -target="module.envoy.helm_release.envoy_gateway_release" \
-            -target="module.longhorn.helm_release.longhorn_release" \
-            -target="module.metallb.helm_release.metallb_release" \
-            || return $?
-    fi
-    tofu -chdir="${TERRAFORM_DIR}" apply "${@}"
+    [[ ! -d "${terraform_dir}/.terraform" ]] && tofu -chdir="${terraform_dir}" init
+
+    # TODO: Can I use a helm hook and metadata to remove the need for this?
+    local -a helm_releases=( metallb envoy longhorn )
+    local release target
+    for release in "${helm_releases[@]}"; do
+        target="module.${release}.helm_release.release"
+        if ! tofu -chdir="${terraform_dir}" state list "${target}" &> /dev/null; then
+            tofu -chdir="${terraform_dir}" apply "${@}" -target="${target}" || return $?
+        fi
+    done
+
+    tofu -chdir="${terraform_dir}" apply "${@}"
 }
 
 deploy "${@}"

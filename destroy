@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 function destroy() {
-    local TERRAFORM_DIR="./terraform"
+    local terraform_dir="./terraform"
 
     local longhorn_confirmation_flag
     longhorn_confirmation_flag=${ kubectl -n longhorn get settings.longhorn.io deleting-confirmation-flag -o jsonpath='{.value}' 2> /dev/null; }
@@ -9,7 +9,7 @@ function destroy() {
         echo "kubectl -n longhorn patch settings.longhorn.io deleting-confirmation-flag --type=merge -p '{\"value\":\"true\"}'"
         exit 1
     fi
-    tofu -chdir="${TERRAFORM_DIR}" destroy "${@}"
+    tofu -chdir="${terraform_dir}" destroy "${@}"
 }
 
 destroy "${@}"

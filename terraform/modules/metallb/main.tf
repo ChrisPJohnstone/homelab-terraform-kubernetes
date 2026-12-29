@@ -1,4 +1,4 @@
-resource "helm_release" "metallb_release" {
+resource "helm_release" "release" {
   name             = "metallb"
   repository       = "https://metallb.github.io/metallb"
   chart            = "metallb"
@@ -9,7 +9,7 @@ resource "helm_release" "metallb_release" {
 }
 
 resource "kubernetes_manifest" "ip_address_pool" {
-  depends_on = [helm_release.metallb_release]
+  depends_on = [helm_release.release]
   manifest = {
     apiVersion = var.ip_pool_api_version
     kind       = "IPAddressPool"

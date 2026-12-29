@@ -1,4 +1,4 @@
-resource "helm_release" "envoy_gateway_release" {
+resource "helm_release" "release" {
   name             = "envoy-gateway"
   chart            = "oci://docker.io/envoyproxy/gateway-helm"
   version          = var.envoy_gateway_version
@@ -8,7 +8,7 @@ resource "helm_release" "envoy_gateway_release" {
 }
 
 resource "kubernetes_manifest" "envoy_gatewayclass" {
-  depends_on = [helm_release.envoy_gateway_release]
+  depends_on = [helm_release.release]
   manifest = {
     apiVersion = var.gatewayclass_api_version
     kind       = "GatewayClass"

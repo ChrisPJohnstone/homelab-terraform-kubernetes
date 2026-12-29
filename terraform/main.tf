@@ -13,7 +13,10 @@ module "metallb" {
 }
 
 module "envoy" {
-  depends_on            = [module.namespaces]
+  depends_on = [
+    module.namespaces,
+    module.metallb,
+  ]
   source                = "./modules/envoy/"
   namespace             = module.namespaces.network_namespace
   envoy_gateway_version = var.envoy_gateway_version

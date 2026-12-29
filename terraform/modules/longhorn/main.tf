@@ -1,4 +1,4 @@
-resource "helm_release" "longhorn_release" {
+resource "helm_release" "release" {
   name             = "longhorn"
   repository       = "https://charts.longhorn.io"
   chart            = "longhorn"
@@ -19,5 +19,9 @@ resource "helm_release" "longhorn_release" {
       name  = "persistence.reclaimPolicy"
       value = "Retain"
     },
+    {
+      name  = "defaultSettings.defaultDataPath"
+      value = "/var/mnt/longhorn"
+    }
   ]
 }
