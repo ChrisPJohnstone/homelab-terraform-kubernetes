@@ -14,7 +14,7 @@ cloudflared_version = "2026.12.2"
 renovate_version = "45.60.0"
 
 # renovate: datasource=docker depName=vaultwarden/server
-vaultwarden_version = "1.37.5-alpine"
+vaultwarden_version = "1.38.0-alpine"
 
 # renovate: datasource=docker depName=miniflux/miniflux
 miniflux_version = "2.3.7"
